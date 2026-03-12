@@ -220,12 +220,23 @@ export default function ReportPage() {
                 {recommendation ? (
                   <>
                     <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                      <Chip
-                        icon={getStatusIcon(recommendation.status)}
-                        label={recommendation.status.toUpperCase()}
-                        color={getStatusColor(recommendation.status) as any}
-                        sx={{ mr: 2, fontWeight: 'bold' }}
-                      />
+                      {(() => {
+                        const statusIcon = getStatusIcon(recommendation.status);
+                        return statusIcon ? (
+                          <Chip
+                            icon={statusIcon}
+                            label={recommendation.status.toUpperCase()}
+                            color={getStatusColor(recommendation.status) as any}
+                            sx={{ mr: 2, fontWeight: 'bold' }}
+                          />
+                        ) : (
+                          <Chip
+                            label={recommendation.status.toUpperCase()}
+                            color={getStatusColor(recommendation.status) as any}
+                            sx={{ mr: 2, fontWeight: 'bold' }}
+                          />
+                        );
+                      })()}
                       <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
                         Score: {recommendation.score}/100
                       </Typography>
